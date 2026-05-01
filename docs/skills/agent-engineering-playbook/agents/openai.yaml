@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 开发工程手册"
+  short_description: "架构优先的 Agent 设计与可靠性交付指导"
+  default_prompt: "使用 $agent-engineering-playbook 设计一个可调用工具且具备回退策略的 Agent。"

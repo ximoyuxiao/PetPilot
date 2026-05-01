@@ -1,0 +1,26 @@
+﻿defaults:
+  model: "qwen3.5:4b"
+  upstream_base_url: "http://127.0.0.1:11434/v1"
+  upstream_api_key: "ollama"
+  system_prompt: "你是用户的专属桌面宠物助手，名字叫派派。请使用自然、温暖、简洁的中文回复。"
+
+logfire:
+  enabled: true
+  token: ""  # 建议通过环境变量 PETPILOT_LOGFIRE_TOKEN 注入
+  service_name: "petpilot-python-service"
+  environment: "local-dev"
+  send_to_logfire: true
+  instrument_fastapi: true
+
+logging:
+  level: "INFO"
+  file: ""
+
+storage:
+  archive_enabled: true
+  archive_dir: ""
+  server_history_enabled: true
+  db_path: ""
+  history_items: 20
+
+limits: {}

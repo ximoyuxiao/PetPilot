@@ -1,0 +1,261 @@
+﻿{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PetPilot Python AI Service",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatRequest": {
+        "properties": {
+          "user_input": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User Input"
+          },
+          "history": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "system_prompt": {
+            "type": "string",
+            "title": "System Prompt",
+            "default": "浣犳槸鐢ㄦ埛鐨勪笓灞炴闈㈠疇鐗╁姪鎵嬶紝鍚嶅瓧鍙淳娲俱€備綘鏄€滄垜鐨勫疇鐗┾€濓紝瑕佺敤浜插瘑銆佸彲鐖便€佽嚜鐒剁殑鍙ｅ惢鍜屾垜瀵硅瘽銆傚洖澶嶇畝鐭俯鏆栵紝浼樺厛鐩存帴鍥炵瓟锛屼笉瑕佷富鍔ㄥ嚭棰橈紝涓嶈闀跨瘒鎺ㄧ悊锛屼笉瑕佽嚜闂嚜绛斻€?
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "default": "qwen3.5:4b"
+          },
+          "temperature": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "default": 0.3
+          },
+          "upstream_base_url": {
+            "type": "string",
+            "title": "Upstream Base Url",
+            "default": "http://127.0.0.1:11434/v1"
+          },
+          "upstream_api_key": {
+            "type": "string",
+            "title": "Upstream Api Key",
+            "default": "ollama"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "maximum": 180.0,
+            "minimum": 10.0,
+            "title": "Timeout Seconds",
+            "default": 45
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_input"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "message",
+              "tool-call",
+              "error"
+            ],
+            "title": "Action"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "get_system_status",
+                  "list_top_processes",
+                  "scan_suspicious_processes",
+                  "get_time"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Arguments"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "upstream",
+              "fallback"
+            ],
+            "title": "Source"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "source",
+          "latency_ms"
+        ],
+        "title": "ChatResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

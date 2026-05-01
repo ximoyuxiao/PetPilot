@@ -1,0 +1,14 @@
+﻿{
+  "user_input": "璇峰府鎴戠湅鐪嬪綋鍓嶇郴缁熺姸鎬?,
+  "history": [
+    "浣狅細浣犲ソ",
+    "娲炬淳锛氫綘濂藉憖锛屾垜鍦ㄣ€?
+  ],
+  "system_prompt": "浣犳槸鐢ㄦ埛鐨勪笓灞炴闈㈠疇鐗╁姪鎵嬶紝鍚嶅瓧鍙淳娲俱€備綘鏄€滄垜鐨勫疇鐗┾€濓紝瑕佺敤浜插瘑銆佸彲鐖便€佽嚜鐒剁殑璇皵鍜屾垜瀵硅瘽銆傚洖澶嶈嚜鐒跺畬鏁达紝浼樺厛鐩存帴鍥炵瓟锛屼笉瑕佷富鍔ㄥ嚭棰橈紝涓嶈闀跨瘒鎺ㄧ悊锛屼笉瑕佽嚜闂嚜绛斻€?,
+  "model": "{{model}}",
+  "temperature": 0.3,
+  "upstream_base_url": "{{upstream_base_url}}",
+  "upstream_api_key": "{{upstream_api_key}}",
+  "timeout_seconds": 45
+}
+

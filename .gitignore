@@ -1,0 +1,57 @@
+﻿# Build artifacts
+bin/
+obj/
+out/
+artifacts/
+temp/
+**/bin/
+**/obj/
+
+# Test artifacts
+TestResults/
+*.trx
+*.coverage
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Local settings
+appsettings.Development.json
+
+# Python runtime artifacts
+python_service/.venv/
+python_service/__pycache__/
+python_service/.pytest_cache/
+python_service/logs/
+python_service/archives/
+python_service/data/
+
+# Python local config (keep config template in git)
+python_service/config/app.yaml
+python_service/config/*.local.yaml
+python_service/config/*.local.yml
+
+# Secrets and env files
+.env
+.env.*
+*.pem
+*.key
+
+# Local databases and locks
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal

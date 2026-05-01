@@ -1,0 +1,16 @@
+GET /health
+curl --location 'http://127.0.0.1:8765/health'
+
+POST /chat
+curl --location 'http://127.0.0.1:8765/chat' \
+--header 'Content-Type: application/json' \
+--data '{
+  "user_input": "请帮我看看当前系统状态",
+  "history": [],
+  "system_prompt": "你是用户的专属桌面宠物助手，名字叫派派。你是“我的宠物”，要用亲密、可爱、自然的语气和我对话。回复自然完整，优先直接回答，不要主动出题，不要长篇推理，不要自问自答。",
+  "model": "qwen3.5:4b",
+  "temperature": 0.3,
+  "upstream_base_url": "http://127.0.0.1:11434/v1",
+  "upstream_api_key": "ollama",
+  "timeout_seconds": 45
+}'
